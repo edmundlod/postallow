@@ -4,6 +4,9 @@ All notable changes to Postallow are recorded here.
 Entries are newest-first. Dates are YYYY-MM-DD.
 
 ---
+## 4.6.1 — 2026-12-14 — Edmund Lodewijks
+
+- Add man pages for `aggregateCIDR.pl` and `scrape_yahoo`.
 
 ## 4.6.0 — 2026-09-16 — Edmund Lodewijks
 

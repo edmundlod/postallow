@@ -118,7 +118,9 @@ install:
 
 	# --- man pages ---
 	install -d -m 755 $(DESTDIR)$(MANDIR)/man1
+	install -m 644 man/man1/aggregateCIDR.pl.1 $(DESTDIR)$(MANDIR)/man1/aggregateCIDR.pl.1
 	install -m 644 man/man1/postallow.1 $(DESTDIR)$(MANDIR)/man1/postallow.1
+	install -m 644 man/man1/scrape_yahoo.1 $(DESTDIR)$(MANDIR)/man1/scrape_yahoo.1
 	install -d -m 755 $(DESTDIR)$(MANDIR)/man5
 	install -m 644 man/man5/postallow.conf.5 $(DESTDIR)$(MANDIR)/man5/postallow.conf.5
 	@_cm="$(COMPRESS_MAN)"; \
@@ -127,7 +129,9 @@ install:
 	fi; \
 	if [ "$$_cm" = "yes" ]; then \
 		echo "# man pages: compressing with $(GZIP)"; \
+		$(GZIP) $(GZIP_FLAGS) $(DESTDIR)$(MANDIR)/man1/aggregateCIDR.pl.1; \
 		$(GZIP) $(GZIP_FLAGS) $(DESTDIR)$(MANDIR)/man1/postallow.1; \
+		$(GZIP) $(GZIP_FLAGS) $(DESTDIR)$(MANDIR)/man1/scrape_yahoo.1; \
 		$(GZIP) $(GZIP_FLAGS) $(DESTDIR)$(MANDIR)/man5/postallow.conf.5; \
 	fi
 
@@ -203,8 +207,12 @@ uninstall:
 	rm -f  $(DESTDIR)$(DATADIR)/yahoo_static_hosts.txt
 	rm -f  $(DESTDIR)$(DATADIR)/allowlist_hosts
 	rm -df $(DESTDIR)$(DATADIR)
+	rm -f  $(DESTDIR)$(MANDIR)/man1/aggregateCIDR.pl.1
+	rm -f  $(DESTDIR)$(MANDIR)/man1/aggregateCIDR.pl.1.gz
 	rm -f  $(DESTDIR)$(MANDIR)/man1/postallow.1
 	rm -f  $(DESTDIR)$(MANDIR)/man1/postallow.1.gz
+	rm -f  $(DESTDIR)$(MANDIR)/man1/scrape_yahoo.1
+	rm -f  $(DESTDIR)$(MANDIR)/man1/scrape_yahoo.1.gz
 	rm -f  $(DESTDIR)$(MANDIR)/man5/postallow.conf.5
 	rm -f  $(DESTDIR)$(MANDIR)/man5/postallow.conf.5.gz
 	rm -f  $(DESTDIR)$(DOCDIR)/README.md

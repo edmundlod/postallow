@@ -1,0 +1,68 @@
+.\" SPDX-License-Identifier: MIT
+.\"
+.TH AGGREGATECIDR.PL 1 "2026-12-14" "Postallow 4.6.0" "User Commands"
+.
+.SH NAME
+aggregateCIDR.pl \- aggregate IPv4/IPv6 CIDR prefixes into their minimal covering set
+.
+.SH SYNOPSIS
+.B aggregateCIDR.pl
+.RB [ \-s | \-\-spf ]
+.RB [ \-q | \-\-quiet ]
+.br
+.B aggregateCIDR.pl
+.B \-\-help
+.
+.SH DESCRIPTION
+.B aggregateCIDR.pl
+reads one IPv4 or IPv6 address or CIDR prefix per line from standard input,
+terminated by end-of-file (Ctrl-D on an interactive terminal), and writes
+the minimal set of prefixes covering all of them to standard output, one per
+line.
+Adjacent and overlapping prefixes are merged.
+.PP
+It is vendored, under its original MIT license, from the
+.B route-summarization
+project and used by
+.BR postallow (1)
+to collapse the many individual addresses and ranges found in SPF records
+into a compact
+.BR postscreen_access_list .
+.
+.SH OPTIONS
+.TP
+.BR \-s ", " \-\-spf
+Accept and emit SPF-style
+.B ip4:
+and
+.B ip6:
+prefixed input and output, instead of bare addresses/prefixes.
+.TP
+.BR \-q ", " \-\-quiet
+Suppress the informational banner and any
+.B # Ignoring
+diagnostics printed for unparseable input lines.
+.TP
+.B \-\-help
+Print a short usage summary and exit.
+.
+.SH EXAMPLES
+Aggregate a file of mixed addresses and prefixes:
+.PP
+.RS
+.B aggregateCIDR.pl < cidr.txt
+.RE
+.PP
+Aggregate SPF-style prefixes, suppressing diagnostics:
+.PP
+.RS
+.B echo ip4:203.0.113.0/25 | aggregateCIDR.pl \-\-spf \-\-quiet
+.RE
+.
+.SH SEE ALSO
+.BR postallow (1)
+.
+.SH AUTHORS
+Vendored from
+.I https://github.com/nabbi/route-summarization
+by Nic Boet; inspired by a script by Adrian Popa.

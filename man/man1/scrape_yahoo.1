@@ -1,0 +1,70 @@
+.\" SPDX-License-Identifier: MIT
+.\"
+.TH SCRAPE_YAHOO 1 "2026-12-14" "Postallow 4.6.0" "User Commands"
+.
+.SH NAME
+scrape_yahoo \- refresh postallow's static Yahoo!/AOL/Verizon outbound mailer list
+.
+.SH SYNOPSIS
+.B scrape_yahoo
+.RI [ config-file ]
+.
+.SH DESCRIPTION
+.B scrape_yahoo
+fetches the current Yahoo!/AOL/Verizon outbound mail server list from
+.IR https://senders.yahooinc.com/outbound-mail-servers/ ,
+extracts the published IPv4 and IPv6 addresses, aggregates them with
+.BR aggregateCIDR.pl (1),
+and overwrites the static host list file consulted by
+.BR postallow (1)
+when
+.B include_yahoo
+is enabled.
+.PP
+These addresses are also normally obtained directly from Yahoo's SPF
+records; this script covers any additional outbound servers not listed
+there.
+.PP
+The script requires either
+.BR wget (1)
+or
+.BR curl (1)
+to fetch the page, and a working
+.BR aggregateCIDR.pl (1)
+at the path given by
+.B aggregatecidrpath
+in the configuration file.
+On fetch or parse failure the existing host list file is left untouched.
+.
+.SH OPTIONS
+.TP
+.I config-file
+Path to an alternative
+.BR postallow.conf (5).
+Overrides the default search path used by
+.BR postallow (1).
+.
+.SH FILES
+.TP
+.I /usr/share/postallow/yahoo_static_hosts.txt
+The static host list file this script regenerates.
+.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+.BR aggregateCIDR.pl (1)
+could not be found, the configuration file could not be read, neither
+.BR wget (1)
+nor
+.BR curl (1)
+is available, or no IPv4 addresses could be scraped from the Yahoo page.
+.
+.SH SEE ALSO
+.BR postallow (1),
+.BR postallow.conf (5)
+.
+.SH AUTHORS
+By Steve Cook and Steve Jenkins; updated from 2025 by Edmund Lodewijks.
