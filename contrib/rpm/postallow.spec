@@ -73,7 +73,9 @@ fi
 %dir %{_sysconfdir}/postallow
 %config(noreplace) %{_sysconfdir}/postallow/postallow.conf
 %config(noreplace) %{_sysconfdir}/postallow/custom_hosts
+%{_mandir}/man1/aggregateCIDR.pl.1.gz
 %{_mandir}/man1/postallow.1.gz
+%{_mandir}/man1/scrape_yahoo.1.gz
 %{_mandir}/man5/postallow.conf.5.gz
 %{_unitdir}/postallow.service
 %{_unitdir}/postallow.timer
@@ -83,6 +85,9 @@ fi
 %license %{_docdir}/%{name}/LICENSE.md
 
 %changelog
+* Mon Dec 14 2026 Edmund Lodewijks <edmund@proteamail.com> - 4.6.1-1
+- Add man pages for aggregateCIDR.pl and scrape_yahoo
+
 * Wed Sep 16 2026 Edmund Lodewijks <edmund@proteamail.com> - 4.6.0-1
 - Port spf-tools' despf.sh/normalize.sh directly into postallow (no longer external deps)
 - Vendor route-summarization's aggregateCIDR.pl into contrib/ (no longer an external dep)
