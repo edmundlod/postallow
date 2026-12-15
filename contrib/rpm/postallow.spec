@@ -14,8 +14,10 @@ BuildRequires:  systemd-rpm-macros
 
 %{?systemd_requires}
 Requires:       postfix
-Requires:       perl
-Requires:       perl-Net-CIDR-Lite
+Requires:       bind-utils
+Requires:       curl
+Requires:       perl-interpreter
+Requires:       perl(Net::CIDR::Lite)
 Requires(pre):  %{?suse_version:shadow}%{!?suse_version:shadow-utils}
 
 %description
@@ -37,6 +39,7 @@ timer. Postfix is reloaded automatically after each successful run.
 %make_install \
     PREFIX=%{_prefix} \
     SYSCONFDIR=%{_sysconfdir} \
+    DOCDIR=%{_defaultdocdir}/%{name} \
     COMPRESS_MAN=yes
 # AppArmor is Debian/Ubuntu-specific; remove the profile on RPM-based systems
 rm -rf %{buildroot}/etc/apparmor.d
@@ -57,11 +60,6 @@ install -d -o postallow -g postallow -m 755 /var/lib/postallow
 
 %postun
 %systemd_postun_with_restart postallow.timer
-if [ $1 -eq 0 ]; then
-    userdel postallow 2>/dev/null || true
-    groupdel postallow 2>/dev/null || true
-    rm -rf /var/lib/postallow
-fi
 
 %files
 %{_bindir}/postallow
@@ -79,10 +77,10 @@ fi
 %{_mandir}/man5/postallow.conf.5.gz
 %{_unitdir}/postallow.service
 %{_unitdir}/postallow.timer
-%dir %{_docdir}/%{name}
-%doc %{_docdir}/%{name}/README.md
-%doc %{_docdir}/%{name}/query_mailer_ovh.example
-%license %{_docdir}/%{name}/LICENSE.md
+%dir %{_defaultdocdir}/%{name}
+%doc %{_defaultdocdir}/%{name}/README.md
+%doc %{_defaultdocdir}/%{name}/query_mailer_ovh.example
+%license %{_defaultdocdir}/%{name}/LICENSE.md
 
 %changelog
 * Mon Dec 14 2026 Edmund Lodewijks <edmund@proteamail.com> - 4.6.1-1
